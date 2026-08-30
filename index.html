@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WERSA - OTAKU PROXY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #0a0b10; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; }
+    .app-container { width: 100%; max-width: 420px; }
+    .screen { display: none; background: rgba(18, 20, 32, 0.95); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .screen.active { display: block; }
+    .brand-logo { width: 75px; height: 75px; background: linear-gradient(135deg, #ff2a75, #7c3aed); border-radius: 50%; margin: 0 auto 15px auto; display: flex; justify-content: center; align-items: center; font-size: 28px; font-weight: bold; box-shadow: 0 0 20px rgba(255,42,117,0.5); }
+    .header-title { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .header-title span { color: #ff2a75; }
+    .header-subtitle { text-align: center; font-size: 11px; color: #8b9bb4; letter-spacing: 2px; margin-bottom: 25px; }
+    .input-group { margin-bottom: 15px; }
+    .input-row { display: flex; gap: 10px; }
+    input { width: 100%; padding: 13px 15px; background: rgba(12, 14, 22, 0.9); border: 1px solid #2a2e43; border-radius: 10px; color: #fff; font-size: 13px; outline: none; }
+    input:focus { border-color: #ff2a75; }
+    .btn-green { background: #10b981; color: white; border: none; padding: 0 16px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    .btn-main { width: 100%; padding: 14px; background: linear-gradient(135deg, #ff2a75, #9333ea); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    .btn-outline { background: transparent; border: 1px solid #ff2a75; color: #ff2a75; margin-top: 10px; }
+    .error-msg { color: #ff4d4d; font-size: 12px; text-align: center; margin-top: 10px; }
+    .info-card { background: #121623; border: 1px solid #2a2e43; border-radius: 12px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; font-size: 13px; }
+    .info-card .label { color: #8b9bb4; }
+    .badge-active { background: rgba(16,185,129,0.15); color: #10b981; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .quick-btn { background: #121623; border: 1px solid #2a2e43; border-radius: 12px; padding: 15px; cursor: pointer; color: #fff; text-align: left; }
+    .quick-btn:hover { border-color: #ff2a75; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div id="screen-login" class="screen active">
+      <div class="brand-logo">W</div>
+      <div class="header-title">PROXY <span>WERSA</span></div>
+      <div class="header-subtitle">ESTABLISH SECURE LINK</div>
+
+      <div class="input-group">
+        <input type="text" id="access-key" placeholder="ACCESS KEY" value="zxcvbnm-098">
+      </div>
+      <div class="input-group">
+        <div class="input-row">
+          <input type="text" id="udid-input" placeholder="DEVICE UDID" readonly>
+          <button class="btn-green" onclick="generateUDID()">GET UDID</button>
+        </div>
+      </div>
+
+      <button class="btn-main" onclick="handleLogin()">AUTHORIZE ACCESS</button>
+      <div id="login-error" class="error-msg"></div>
+    </div>
+
+    <div id="screen-status" class="screen">
+      <div class="header-title" style="font-size: 18px;">DEVICE AUTHENTICATION</div>
+      <div class="header-subtitle">ตรวจสอบสถานะอุปกรณ์</div>
+
+      <div class="info-card"><span class="label">UDID</span><span id="s-udid" style="font-size: 11px;">-</span></div>
+      <div class="info-card"><span class="label">IP ที่ผูก</span><span>58.11.94.143</span></div>
+      <div class="info-card"><span class="label">สถานะ</span><span><span class="badge-active">ACTIVE</span></span></div>
+      <div class="info-card"><span class="label">หมดอายุ</span><span>06/09/2026</span></div>
+
+      <button class="btn-main" onclick="switchScreen('screen-menu')">⚙️ ไปหน้าเมนู</button>
+      <button class="btn-main btn-outline" onclick="switchScreen('screen-login')">← กลับหน้าแรก</button>
+    </div>
+
+    <div id="screen-menu" class="screen">
+      <div class="header-title" style="text-align: left; font-size: 20px;">FUNCTION MENU</div>
+      <div class="header-subtitle" style="text-align: left;">OTAKU PROXY CONTROL</div>
+
+      <div class="quick-grid">
+        <div class="quick-btn" onclick="alert('ดาวน์โหลดโปรไฟล์ใบรับรองเรียบร้อย!')">
+          <div style="font-size: 18px; margin-bottom: 5px;">🛡️</div>
+          <div style="font-size: 12px;">ดาวน์โหลดใบรับรอง</div>
+        </div>
+        <div class="quick-btn" onclick="switchScreen('screen-status')">
+          <div style="font-size: 18px; margin-bottom: 5px;">⬅️</div>
+          <div style="font-size: 12px;">กลับหน้าอุปกรณ์</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    function generateUDID() {
+      const mockUDID = "00008030-" + Math.floor(100000000000 + Math.random() * 900000000000);
+      document.getElementById("udid-input").value = mockUDID;
+    }
+    function handleLogin() {
+      const key = document.getElementById("access-key").value.trim();
+      const udid = document.getElementById("udid-input").value.trim();
+      const err = document.getElementById("login-error");
+
+      if (key !== "zxcvbnm-098") {
+        err.textContent = "Access Key ไม่ถูกต้อง!";
+        return;
+      }
+      if (!udid) {
+        err.textContent = "กรุณากดปุ่ม GET UDID ก่อน";
+        return;
+      }
+
+      err.textContent = "";
+      document.getElementById("s-udid").textContent = udid;
+      switchScreen('screen-status');
+    }
+  </script>
+</body>
+</html>
